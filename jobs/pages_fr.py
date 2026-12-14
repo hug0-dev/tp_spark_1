@@ -35,7 +35,9 @@ def main():
     jour = sys.argv[1]
     chemin = f"/work/data/pageviews/{jour}/pageviews-{jour}-*.gz"
 
-    sc = SparkContext(conf=SparkConf().setAppName(f"crunch-pages_fr-{jour}"))
+    sc = SparkContext(conf=SparkConf()
+                      .setAppName(f"crunch-pages_fr-{jour}")
+                      .setMaster("spark://spark-master:7077"))
     sc.setLogLevel("WARN")
 
     # (page, vues) agrégées sur desktop + mobile + 24 heures
