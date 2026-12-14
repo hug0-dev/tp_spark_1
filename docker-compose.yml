@@ -4,9 +4,11 @@ services:
   spark-master:
     image: apache/spark:3.5.1
     container_name: crunch-spark-master
+    hostname: spark-master
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
     environment:
       SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_HOST: spark-master
     ports:
       - "7077:7077"
       - "8080:8080"
